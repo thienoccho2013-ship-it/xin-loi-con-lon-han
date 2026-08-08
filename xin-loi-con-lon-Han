@@ -1,0 +1,1325 @@
+```html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Xin lỗi con lợn 🐷</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: #000;
+        }
+
+        body {
+            position: relative;
+            font-family: Arial, sans-serif;
+        }
+
+        /* =========================
+           CANVAS
+        ========================= */
+
+        #pinkboard {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+
+        /* =========================
+           CHỮ
+        ========================= */
+
+        .chu {
+            position: absolute;
+
+            top: 18%;
+            left: 0;
+
+            width: 100%;
+
+            z-index: 10;
+
+            margin: 0;
+            padding: 0;
+
+            text-align: center;
+
+            font-size: clamp(35px, 7vw, 75px);
+
+            font-weight: bold;
+
+            letter-spacing: 2px;
+
+            color: #ff69b4;
+
+            text-shadow:
+                0 0 5px #fff,
+                0 0 10px #ff69b4,
+                0 0 20px #ff1493,
+                0 0 40px #ff1493,
+                0 0 80px #ff69b4;
+
+            animation:
+                heartbeat 1.5s infinite,
+                glow 3s infinite alternate;
+        }
+
+
+        /* 🐷 */
+
+        .chu span {
+            display: inline-block;
+
+            margin-left: 8px;
+
+            animation: pigBeat 1.2s infinite;
+
+            filter:
+                drop-shadow(0 0 5px #fff)
+                drop-shadow(0 0 15px #ff69b4);
+        }
+
+
+        /* =========================
+           CHỮ ĐẬP
+        ========================= */
+
+        @keyframes heartbeat {
+
+            0% {
+                transform: scale(1);
+            }
+
+            15% {
+                transform: scale(1.10);
+            }
+
+            30% {
+                transform: scale(1);
+            }
+
+            45% {
+                transform: scale(1.06);
+            }
+
+            60% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+
+        /* 🐷 đập */
+
+        @keyframes pigBeat {
+
+            0%, 100% {
+                transform: scale(1)
+                           rotate(0deg);
+            }
+
+            25% {
+                transform: scale(1.3)
+                           rotate(-8deg);
+            }
+
+            50% {
+                transform: scale(1)
+                           rotate(8deg);
+            }
+
+            75% {
+                transform: scale(1.2)
+                           rotate(-5deg);
+            }
+        }
+
+
+        /* =========================
+           ÁNH SÁNG
+        ========================= */
+
+        @keyframes glow {
+
+            0% {
+                color: #ff69b4;
+
+                text-shadow:
+                    0 0 5px #fff,
+                    0 0 10px #ff69b4,
+                    0 0 20px #ff1493,
+                    0 0 40px #ff1493;
+            }
+
+            50% {
+                color: #ffb6c1;
+
+                text-shadow:
+                    0 0 5px #fff,
+                    0 0 15px #ff69b4,
+                    0 0 30px #ff1493,
+                    0 0 60px #ff69b4;
+            }
+
+            100% {
+                color: #ff1493;
+
+                text-shadow:
+                    0 0 5px #fff,
+                    0 0 20px #ff69b4,
+                    0 0 40px #ff1493,
+                    0 0 80px #ff69b4;
+            }
+        }
+
+
+        /* =========================
+           EMOJI RƠI
+        ========================= */
+
+        .emoji {
+            position: absolute;
+
+            top: -70px;
+
+            z-index: 5;
+
+            pointer-events: none;
+
+            user-select: none;
+
+            animation:
+                fall linear forwards,
+                swing ease-in-out infinite alternate;
+
+            filter:
+                drop-shadow(0 0 5px rgba(255,255,255,0.7));
+        }
+
+
+        /* Rơi từ trên xuống */
+
+        @keyframes fall {
+
+            0% {
+                top: -70px;
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                top: 110vh;
+                opacity: 0;
+            }
+        }
+
+
+        /* Lắc trái phải */
+
+        @keyframes swing {
+
+            0% {
+                transform: translateX(-30px)
+                           rotate(-15deg);
+            }
+
+            100% {
+                transform: translateX(30px)
+                           rotate(15deg);
+            }
+        }
+
+
+        /* =========================
+           SAO
+        ========================= */
+
+        .star {
+            position: absolute;
+
+            z-index: 3;
+
+            color: white;
+
+            pointer-events: none;
+
+            animation: twinkle ease-in-out infinite;
+        }
+
+
+        @keyframes twinkle {
+
+            0% {
+                opacity: 0.1;
+                transform: scale(0.5);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.5);
+            }
+
+            100% {
+                opacity: 0.1;
+                transform: scale(0.5);
+            }
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            .chu {
+                top: 15%;
+                font-size: 38px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <!-- Trái tim -->
+    <canvas id="pinkboard"></canvas>
+
+
+    <!-- DÒNG CHỮ -->
+    <h1 class="chu">
+        Xin lỗi con lợn <span>🐷</span>
+    </h1>
+
+
+    <script>
+
+        /* ==========================================
+           TRÁI TIM HẠT
+        ========================================== */
+
+        var settings = {
+
+            particles: {
+
+                length: 500,
+
+                duration: 2,
+
+                velocity: 100,
+
+                effect: -0.75,
+
+                size: 30
+            }
+        };
+
+
+        /* ==========================================
+           REQUEST ANIMATION FRAME
+        ========================================== */
+
+        (function () {
+
+            var lastTime = 0;
+
+            var vendors = [
+                "ms",
+                "moz",
+                "webkit",
+                "o"
+            ];
+
+            for (
+                var i = 0;
+                i < vendors.length &&
+                !window.requestAnimationFrame;
+                ++i
+            ) {
+
+                window.requestAnimationFrame =
+                    window[vendors[i] +
+                    "RequestAnimationFrame"];
+
+                window.cancelAnimationFrame =
+                    window[vendors[i] +
+                    "CancelAnimationFrame"] ||
+                    window[vendors[i] +
+                    "CancelRequestAnimationFrame"];
+            }
+
+
+            if (!window.requestAnimationFrame) {
+
+                window.requestAnimationFrame =
+                    function (callback) {
+
+                        var currentTime =
+                            new Date().getTime();
+
+                        var delay =
+                            Math.max(
+                                0,
+                                16 -
+                                (currentTime - lastTime)
+                            );
+
+                        var id =
+                            window.setTimeout(
+                                function () {
+
+                                    callback(
+                                        currentTime + delay
+                                    );
+
+                                },
+                                delay
+                            );
+
+                        lastTime =
+                            currentTime + delay;
+
+                        return id;
+                    };
+            }
+
+
+            if (!window.cancelAnimationFrame) {
+
+                window.cancelAnimationFrame =
+                    function (id) {
+
+                        clearTimeout(id);
+                    };
+            }
+
+        })();
+
+
+        /* ==========================================
+           POINT
+        ========================================== */
+
+        var Point = (function () {
+
+            function Point(x, y) {
+
+                this.x =
+                    typeof x !== "undefined"
+                    ? x
+                    : 0;
+
+                this.y =
+                    typeof y !== "undefined"
+                    ? y
+                    : 0;
+            }
+
+
+            Point.prototype.clone =
+                function () {
+
+                    return new Point(
+                        this.x,
+                        this.y
+                    );
+                };
+
+
+            Point.prototype.length =
+                function (length) {
+
+                    if (
+                        typeof length ===
+                        "undefined"
+                    ) {
+
+                        return Math.sqrt(
+                            this.x * this.x +
+                            this.y * this.y
+                        );
+                    }
+
+
+                    this.normalize();
+
+                    this.x *= length;
+
+                    this.y *= length;
+
+                    return this;
+                };
+
+
+            Point.prototype.normalize =
+                function () {
+
+                    var length =
+                        this.length();
+
+
+                    if (length === 0) {
+
+                        return this;
+                    }
+
+
+                    this.x /= length;
+
+                    this.y /= length;
+
+                    return this;
+                };
+
+
+            return Point;
+
+        })();
+
+
+        /* ==========================================
+           PARTICLE
+        ========================================== */
+
+        var Particle = (function () {
+
+            function Particle() {
+
+                this.position =
+                    new Point();
+
+                this.velocity =
+                    new Point();
+
+                this.acceleration =
+                    new Point();
+
+                this.age = 0;
+            }
+
+
+            Particle.prototype.initialize =
+                function (
+                    x,
+                    y,
+                    dx,
+                    dy
+                ) {
+
+                    this.position.x = x;
+
+                    this.position.y = y;
+
+                    this.velocity.x = dx;
+
+                    this.velocity.y = dy;
+
+                    this.acceleration.x =
+                        dx *
+                        settings.particles.effect;
+
+                    this.acceleration.y =
+                        dy *
+                        settings.particles.effect;
+
+                    this.age = 0;
+                };
+
+
+            Particle.prototype.update =
+                function (deltaTime) {
+
+                    this.position.x +=
+                        this.velocity.x *
+                        deltaTime;
+
+                    this.position.y +=
+                        this.velocity.y *
+                        deltaTime;
+
+                    this.velocity.x +=
+                        this.acceleration.x *
+                        deltaTime;
+
+                    this.velocity.y +=
+                        this.acceleration.y *
+                        deltaTime;
+
+                    this.age += deltaTime;
+                };
+
+
+            Particle.prototype.draw =
+                function (
+                    context,
+                    image
+                ) {
+
+                    function ease(t) {
+
+                        return (--t) *
+                            t *
+                            t +
+                            1;
+                    }
+
+
+                    var progress =
+                        this.age /
+                        settings.particles.duration;
+
+
+                    var size =
+                        image.width *
+                        ease(progress);
+
+
+                    context.globalAlpha =
+                        1 - progress;
+
+
+                    context.drawImage(
+                        image,
+
+                        this.position.x -
+                        size / 2,
+
+                        this.position.y -
+                        size / 2,
+
+                        size,
+                        size
+                    );
+                };
+
+
+            return Particle;
+
+        })();
+
+
+        /* ==========================================
+           PARTICLE POOL
+        ========================================== */
+
+        var ParticlePool = (function () {
+
+            var particles;
+
+            var firstActive = 0;
+
+            var firstFree = 0;
+
+            var duration =
+                settings.particles.duration;
+
+
+            function ParticlePool(length) {
+
+                particles =
+                    new Array(length);
+
+
+                for (
+                    var i = 0;
+                    i < particles.length;
+                    i++
+                ) {
+
+                    particles[i] =
+                        new Particle();
+                }
+            }
+
+
+            ParticlePool.prototype.add =
+                function (
+                    x,
+                    y,
+                    dx,
+                    dy
+                ) {
+
+                    particles[firstFree]
+                        .initialize(
+                            x,
+                            y,
+                            dx,
+                            dy
+                        );
+
+
+                    firstFree++;
+
+
+                    if (
+                        firstFree ===
+                        particles.length
+                    ) {
+
+                        firstFree = 0;
+                    }
+
+
+                    if (
+                        firstActive ===
+                        firstFree
+                    ) {
+
+                        firstActive++;
+
+
+                        if (
+                            firstActive ===
+                            particles.length
+                        ) {
+
+                            firstActive = 0;
+                        }
+                    }
+                };
+
+
+            ParticlePool.prototype.update =
+                function (deltaTime) {
+
+                    var i;
+
+
+                    if (
+                        firstActive <
+                        firstFree
+                    ) {
+
+                        for (
+                            i = firstActive;
+                            i < firstFree;
+                            i++
+                        ) {
+
+                            particles[i]
+                                .update(
+                                    deltaTime
+                                );
+                        }
+
+                    } else if (
+                        firstFree <
+                        firstActive
+                    ) {
+
+                        for (
+                            i = firstActive;
+                            i < particles.length;
+                            i++
+                        ) {
+
+                            particles[i]
+                                .update(
+                                    deltaTime
+                                );
+                        }
+
+
+                        for (
+                            i = 0;
+                            i < firstFree;
+                            i++
+                        ) {
+
+                            particles[i]
+                                .update(
+                                    deltaTime
+                                );
+                        }
+                    }
+
+
+                    while (
+                        particles[firstActive]
+                            .age >= duration &&
+                        firstActive !== firstFree
+                    ) {
+
+                        firstActive++;
+
+
+                        if (
+                            firstActive ===
+                            particles.length
+                        ) {
+
+                            firstActive = 0;
+                        }
+                    }
+                };
+
+
+            ParticlePool.prototype.draw =
+                function (
+                    context,
+                    image
+                ) {
+
+                    var i;
+
+
+                    if (
+                        firstActive <
+                        firstFree
+                    ) {
+
+                        for (
+                            i = firstActive;
+                            i < firstFree;
+                            i++
+                        ) {
+
+                            particles[i]
+                                .draw(
+                                    context,
+                                    image
+                                );
+                        }
+
+                    } else if (
+                        firstFree <
+                        firstActive
+                    ) {
+
+                        for (
+                            i = firstActive;
+                            i < particles.length;
+                            i++
+                        ) {
+
+                            particles[i]
+                                .draw(
+                                    context,
+                                    image
+                                );
+                        }
+
+
+                        for (
+                            i = 0;
+                            i < firstFree;
+                            i++
+                        ) {
+
+                            particles[i]
+                                .draw(
+                                    context,
+                                    image
+                                );
+                        }
+                    }
+                };
+
+
+            return ParticlePool;
+
+        })();
+
+
+        /* ==========================================
+           TRÁI TIM
+        ========================================== */
+
+        (function (canvas) {
+
+            var context =
+                canvas.getContext("2d");
+
+
+            var particles =
+                new ParticlePool(
+                    settings.particles.length
+                );
+
+
+            var particleRate =
+                settings.particles.length /
+                settings.particles.duration;
+
+
+            var time;
+
+
+            function pointOnHeart(t) {
+
+                return new Point(
+
+                    160 *
+                    Math.pow(
+                        Math.sin(t),
+                        3
+                    ),
+
+                    130 *
+                    Math.cos(t)
+
+                    - 50 *
+                    Math.cos(2 * t)
+
+                    - 20 *
+                    Math.cos(3 * t)
+
+                    - 10 *
+                    Math.cos(4 * t)
+
+                    + 25
+                );
+            }
+
+
+            /* Tạo hạt */
+
+            var image = (function () {
+
+                var particleCanvas =
+                    document.createElement(
+                        "canvas"
+                    );
+
+
+                var particleContext =
+                    particleCanvas.getContext(
+                        "2d"
+                    );
+
+
+                particleCanvas.width =
+                    settings.particles.size;
+
+
+                particleCanvas.height =
+                    settings.particles.size;
+
+
+                function to(t) {
+
+                    var point =
+                        pointOnHeart(t);
+
+
+                    point.x =
+                        settings.particles.size / 2 +
+                        point.x *
+                        settings.particles.size /
+                        350;
+
+
+                    point.y =
+                        settings.particles.size / 2 -
+                        point.y *
+                        settings.particles.size /
+                        350;
+
+
+                    return point;
+                }
+
+
+                particleContext.beginPath();
+
+
+                var t = -Math.PI;
+
+                var point = to(t);
+
+
+                particleContext.moveTo(
+                    point.x,
+                    point.y
+                );
+
+
+                while (
+                    t < Math.PI
+                ) {
+
+                    t += 0.01;
+
+
+                    point = to(t);
+
+
+                    particleContext.lineTo(
+                        point.x,
+                        point.y
+                    );
+                }
+
+
+                particleContext.closePath();
+
+
+                particleContext.fillStyle =
+                    "#e80c29";
+
+
+                particleContext.shadowColor =
+                    "#ff1744";
+
+
+                particleContext.shadowBlur =
+                    10;
+
+
+                particleContext.fill();
+
+
+                var img =
+                    new Image();
+
+
+                img.src =
+                    particleCanvas
+                    .toDataURL();
+
+
+                return img;
+
+            })();
+
+
+            /* Render */
+
+            function render() {
+
+                requestAnimationFrame(
+                    render
+                );
+
+
+                var newTime =
+                    new Date()
+                    .getTime() / 1000;
+
+
+                var deltaTime =
+                    newTime -
+                    (time || newTime);
+
+
+                time = newTime;
+
+
+                context.clearRect(
+                    0,
+                    0,
+                    canvas.width,
+                    canvas.height
+                );
+
+
+                var amount =
+                    particleRate *
+                    deltaTime;
+
+
+                for (
+                    var i = 0;
+                    i < amount;
+                    i++
+                ) {
+
+                    var pos =
+                        pointOnHeart(
+                            Math.PI -
+                            2 *
+                            Math.PI *
+                            Math.random()
+                        );
+
+
+                    var dir =
+                        pos.clone()
+                            .length(
+                                settings
+                                    .particles
+                                    .velocity
+                            );
+
+
+                    particles.add(
+
+                        canvas.width / 2 +
+                        pos.x,
+
+                        canvas.height / 2 -
+                        pos.y,
+
+                        dir.x,
+
+                        -dir.y
+                    );
+                }
+
+
+                particles.update(
+                    deltaTime
+                );
+
+
+                particles.draw(
+                    context,
+                    image
+                );
+            }
+
+
+            /* Resize */
+
+            function onResize() {
+
+                canvas.width =
+                    canvas.clientWidth;
+
+                canvas.height =
+                    canvas.clientHeight;
+            }
+
+
+            window.addEventListener(
+                "resize",
+                onResize
+            );
+
+
+            setTimeout(
+                function () {
+
+                    onResize();
+
+                    render();
+
+                },
+                10
+            );
+
+        })(
+            document.getElementById(
+                "pinkboard"
+            )
+        );
+
+
+        /* ==========================================
+           🐷 + 😂 EMOJI RƠI
+        ========================================== */
+
+        var emojis = [
+
+            "🐷",
+            "🐷",
+            "🐷",
+
+            "😂",
+            "😂",
+
+            "😆",
+            "😊",
+
+            "🤣",
+
+            "🐽"
+        ];
+
+
+        function createEmoji() {
+
+            var emoji =
+                document.createElement(
+                    "div"
+                );
+
+
+            emoji.className =
+                "emoji";
+
+
+            /* Chọn emoji ngẫu nhiên */
+
+            emoji.innerHTML =
+                emojis[
+                    Math.floor(
+                        Math.random() *
+                        emojis.length
+                    )
+                ];
+
+
+            /* Vị trí */
+
+            emoji.style.left =
+                Math.random() * 100 +
+                "vw";
+
+
+            /* Kích thước */
+
+            emoji.style.fontSize =
+                (
+                    18 +
+                    Math.random() * 30
+                ) +
+                "px";
+
+
+            /* Tốc độ */
+
+            var duration =
+                5 +
+                Math.random() * 7;
+
+
+            emoji.style.animationDuration =
+                duration +
+                "s, " +
+                (
+                    1.5 +
+                    Math.random() * 2
+                ) +
+                "s";
+
+
+            document.body.appendChild(
+                emoji
+            );
+
+
+            /* Xóa sau khi rơi */
+
+            setTimeout(
+                function () {
+
+                    emoji.remove();
+
+                },
+                duration * 1000 + 1000
+            );
+        }
+
+
+        /* Tạo emoji liên tục */
+
+        setInterval(
+            createEmoji,
+            450
+        );
+
+
+        /* ==========================================
+           ⭐ SAO LẤP LÁNH
+        ========================================== */
+
+        function createStar() {
+
+            var star =
+                document.createElement(
+                    "div"
+                );
+
+
+            star.className =
+                "star";
+
+
+            star.innerHTML =
+                "✦";
+
+
+            star.style.left =
+                Math.random() * 100 +
+                "vw";
+
+
+            star.style.top =
+                Math.random() * 100 +
+                "vh";
+
+
+            star.style.fontSize =
+                (
+                    5 +
+                    Math.random() * 12
+                ) +
+                "px";
+
+
+            star.style.animationDuration =
+                (
+                    1 +
+                    Math.random() * 3
+                ) +
+                "s";
+
+
+            document.body.appendChild(
+                star
+            );
+
+
+            setTimeout(
+                function () {
+
+                    star.remove();
+
+                },
+                5000
+            );
+        }
+
+
+        /* Sao ban đầu */
+
+        for (
+            var i = 0;
+            i < 60;
+            i++
+        ) {
+
+            createStar();
+        }
+
+
+        /* Sao mới */
+
+        setInterval(
+            createStar,
+            500
+        );
+
+    </script>
+
+</body>
+</html>
+```
